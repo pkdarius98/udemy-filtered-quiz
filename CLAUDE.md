@@ -1,0 +1,32 @@
+# udemy-filtered-quiz
+
+Trang web tĩnh (triển khai trên GitHub Pages) để ôn các đề Udemy theo chứng chỉ, theo đề, và theo **loại kiến thức (tag)**. UI tiếng Việt.
+
+## Cấu trúc
+Trang đọc **trực tiếp file JSON gốc** bằng `fetch()` (không còn `build.py`/`data.js`). Dùng được trên GitHub Pages hoặc server http bất kỳ; mở bằng `file://` sẽ bị trình duyệt chặn.
+- `certs.json`: danh sách thư mục chứng chỉ, vd `["ccdv-f"]`.
+- `<cert>/` (vd `ccdv-f/`):
+  - `1.json`, `2.json`, ...: file JSON gốc của Udemy (`results[]`), mỗi file là một đề.
+  - `config.json`: `name`, `title`, `description`, `files` (danh sách file đề, theo thứ tự), `tags[]` (`key`, `name`, `description`, `color`), tuỳ chọn `exams` (đổi tên đề, vd `{"1": "Practice 1"}`).
+  - `tags.json`: `{"<id câu hỏi>": "<tag key>"}` hoặc giá trị là mảng nhiều key. Câu không có tag vào nhóm "Chưa phân loại".
+- `index.html`, `app.js`, `style.css`: giao diện. Đề của một chứng chỉ chỉ được tải khi mở chứng chỉ đó.
+
+## Thêm chứng chỉ mới
+1. Tạo thư mục mới, bỏ các file đề vào.
+2. Viết `config.json` với `files` và các mục kiến thức do người dùng chỉ định (mẫu: `ccdv-f/config.json`).
+3. Thêm tên thư mục vào `certs.json`.
+4. Tạo `tags.json`: phân loại từng câu vào đúng một tag (đọc nội dung câu hỏi và đáp án, không dùng keyword script). Có thể dùng sub-agent chạy song song, mỗi agent một đề.
+
+## ccdv-f
+CCDV-F là chứng chỉ của Claude. 6 đề, 70 câu mỗi đề, tổng 420 câu (343 chọn 1, 77 chọn 2). Bốn tag lấy từ các mục của prep course:
+- `prompting-agents-tools`: Production-Grade Prompting, Agents & Tool Use (214 câu)
+- `claude-code-mcp`: Claude Code, MCP & Integration (81)
+- `prod-eng-evals-security`: Production Engineering, Evals & Security (107)
+- `accelerators-ip`: Accelerators & IP Contribution (18)
+
+Tag do sub-agent gán tự động, chưa được người duyệt từng câu. Trường `section` gốc của Udemy (8 domain thi) khác với 4 tag này; `section` vẫn được hiển thị ở đầu mỗi câu.
+
+## Ghi chú kỹ thuật
+- Lịch sử làm bài và tuỳ chọn lưu trong `localStorage` (khoá `udemy-quiz-v1`).
+- Ảnh trong câu hỏi là URL từ xa của Udemy, cần mạng.
+- Chưa test được bằng công cụ tự động (pane xem trước chặn file local, không chạy được server cục bộ); nên kiểm tra tay sau khi sửa `app.js`.

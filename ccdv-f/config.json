@@ -1,0 +1,39 @@
+{
+  "name": "CCDV-F",
+  "title": "Claude Certified Developer – Foundations (CCDV-F)",
+  "description": "Đề luyện thi chứng chỉ CCDV-F.",
+  "files": [
+    "1.json",
+    "2.json",
+    "3.json",
+    "4.json",
+    "5.json",
+    "6.json"
+  ],
+  "tags": [
+    {
+      "key": "prompting-agents-tools",
+      "name": "Production-Grade Prompting, Agents & Tool Use",
+      "description": "Build your first production integration on Claude, with reliable prompts, tools, context management, and agent loops.",
+      "color": "#6d5ae6"
+    },
+    {
+      "key": "claude-code-mcp",
+      "name": "Claude Code, MCP & Integration",
+      "description": "Learn to make a working Claude integration configurable, shareable, and safe to connect to real systems.",
+      "color": "#0e9f8e"
+    },
+    {
+      "key": "prod-eng-evals-security",
+      "name": "Production Engineering, Evals & Security",
+      "description": "Learn to take an agent that works in development and prove it holds up under real production traffic.",
+      "color": "#d9730d"
+    },
+    {
+      "key": "accelerators-ip",
+      "name": "Accelerators & IP Contribution",
+      "description": "Package a build that works into one that survives reuse, review, and deployment beyond the engagement that created it.",
+      "color": "#c2410c"
+    }
+  ]
+}
