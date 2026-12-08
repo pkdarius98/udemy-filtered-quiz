@@ -26,6 +26,16 @@ CCDV-F là chứng chỉ của Claude. 6 đề, 70 câu mỗi đề, tổng 420 
 
 Tag do sub-agent gán tự động, chưa được người duyệt từng câu. Trường `section` gốc của Udemy (8 domain thi) khác với 4 tag này; `section` vẫn được hiển thị ở đầu mỗi câu.
 
+## ccar-f
+CCAR-F là chứng chỉ Claude Certified Architect – Foundations. 6 đề, 60 câu mỗi đề, tổng 360 câu (324 chọn 1, 36 chọn nhiều). Năm tag lấy từ các khoá học do người dùng chỉ định (2 khoá GCP và Amazon Bedrock không có câu hỏi tương ứng nên đã bỏ):
+- `ai-fluency`: AI Fluency: Framework & Foundations (48 câu)
+- `claude-api`: Building with the Claude API (169 câu)
+- `claude-code`: Claude Code in Action (94 câu)
+- `claude-101`: Claude 101 (23 câu)
+- `mcp`: Introduction to Model Context Protocol (26 câu)
+
+Tag do 6 sub-agent song song (mỗi agent 1 đề) đọc toàn bộ câu hỏi, đáp án và giải thích để phân loại, sau đó đối soát chéo giữa các đề; chưa được người duyệt từng câu. Trường `section` gốc của Udemy (5 domain thi) khác với 5 tag này; `section` vẫn được hiển thị ở đầu mỗi câu.
+
 ## Ghi chú kỹ thuật
 - Lịch sử làm bài và tuỳ chọn lưu trong `localStorage` (khoá `udemy-quiz-v1`).
 - Ảnh trong câu hỏi là URL từ xa của Udemy, cần mạng.

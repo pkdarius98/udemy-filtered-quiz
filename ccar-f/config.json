@@ -1,0 +1,45 @@
+{
+  "name": "CCAR-F",
+  "title": "Claude Certified Architect – Foundations (CCAR-F)",
+  "description": "Đề luyện thi chứng chỉ CCAR-F.",
+  "files": [
+    "1.json",
+    "2.json",
+    "3.json",
+    "4.json",
+    "5.json",
+    "6.json"
+  ],
+  "tags": [
+    {
+      "key": "ai-fluency",
+      "name": "AI Fluency: Framework & Foundations",
+      "description": "Learn to collaborate with AI systems effectively, efficiently, ethically, and safely",
+      "color": "#be185d"
+    },
+    {
+      "key": "claude-api",
+      "name": "Building with the Claude API",
+      "description": "This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API",
+      "color": "#6d5ae6"
+    },
+    {
+      "key": "claude-code",
+      "name": "Claude Code in Action",
+      "description": "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify",
+      "color": "#0e9f8e"
+    },
+    {
+      "key": "claude-101",
+      "name": "Claude 101",
+      "description": "Learn how to use Claude for everyday work tasks, understand core features, and explore resources for more advanced learning on other topics.",
+      "color": "#475569"
+    },
+    {
+      "key": "mcp",
+      "name": "Introduction to Model Context Protocol",
+      "description": "Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services",
+      "color": "#15803d"
+    }
+  ]
+}
