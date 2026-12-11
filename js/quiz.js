@@ -72,7 +72,7 @@ function renderFinished(cert) {
   );
 }
 
-function renderQuiz(cert) {
+function renderQuiz(cert, { scrollToExp = false } = {}) {
   clearInterval(timer);
   timer = null;
   stopActiveResize();
@@ -80,7 +80,9 @@ function renderQuiz(cert) {
   $app.classList.add('wide');
 
   const prevBody = $app.querySelector('.q-body');
-  const prevBodyScroll = (prevBody && +prevBody.dataset.qi === Q.i) ? prevBody.scrollTop : 0;
+  const sameQuestion = prevBody && +prevBody.dataset.qi === Q.i;
+  const prevBodyScroll = sameQuestion ? prevBody.scrollTop : 0;
+  const prevWinScroll = sameQuestion ? window.scrollY : 0;
   const prevMap = $app.querySelector('.map');
   const prevMapScroll = prevMap ? prevMap.scrollTop : 0;
   const answered = Q.ans.filter(a => a.length).length;
@@ -169,7 +171,7 @@ function renderQuiz(cert) {
       if (!Q.ans[i].length) return alert('Hãy chọn đáp án trước.');
       Q.checked[i] = true;
       saveSession(Q);
-      renderQuiz(cert);
+      renderQuiz(cert, { scrollToExp: true });
     };
   }
   $app.querySelectorAll('.map b').forEach(b => b.onclick = () => {
@@ -183,7 +185,19 @@ function renderQuiz(cert) {
   const mapEl = $('.map');
   if (mapEl && prevMapScroll) mapEl.scrollTop = prevMapScroll;
   const curBtn = $('.map b.cur');
-  if (curBtn && curBtn.scrollIntoView) curBtn.scrollIntoView({ block: 'nearest' });
+  if (mapEl && curBtn) {
+    const mr = mapEl.getBoundingClientRect();
+    const br = curBtn.getBoundingClientRect();
+    if (br.top < mr.top) mapEl.scrollTop -= mr.top - br.top;
+    else if (br.bottom > mr.bottom) mapEl.scrollTop += br.bottom - mr.bottom;
+  }
+  if (sameQuestion && prevWinScroll) window.scrollTo(0, prevWinScroll);
+  if (scrollToExp) {
+    const expEl = $('.quiz-exp');
+    if (expEl && document.documentElement.scrollHeight > window.innerHeight) {
+      expEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
   bindResizers($('.quiz-layout'));
   $('#pause').onclick = () => pauseQuiz(cert);
