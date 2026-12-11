@@ -18,6 +18,8 @@ Trang đọc **trực tiếp file JSON gốc** bằng `fetch()`. Bắt buộc ph
   - `1.json`, `2.json`, ...: File JSON gốc của Udemy (`results[]`), mỗi file là một đề.
   - `config.json`: `name`, `title`, `description`, `files` (danh sách file đề theo thứ tự), `tags[]` (`key`, `name`, `description`, `color`), tuỳ chọn `exams` (đổi tên đề, vd `{"1": "Practice 1"}`).
   - `tags.json`: `{"<id câu hỏi>": "<tag key>"}` hoặc giá trị là mảng nhiều key. Câu không có tag vào nhóm `"Chưa phân loại"`.
+  - `index.json`: Chỉ mục nhẹ `{"<tên file đề không đuôi>": [<id câu hỏi>, ...]}` do `build-index.js` sinh ra, giúp `cert.html` không phải tải toàn bộ file đề và `quiz.html`/`result.html` chỉ tải đúng các file đề có trong phiên.
+- `build-index.js`: Script Node.js sinh `<cert>/index.json` cho toàn bộ hoặc từng chứng chỉ.
 - `start.sh`: Script khởi chạy server HTTP cục bộ (`python -m http.server`).
 - `CLAUDE.md`: Tài liệu mô tả dự án tương ứng cho Claude.
 
@@ -41,6 +43,7 @@ Trang đọc **trực tiếp file JSON gốc** bằng `fetch()`. Bắt buộc ph
 2. Tạo `<cert>/config.json` với `files` và danh sách `tags` (tham khảo `ccdv-f/config.json`).
 3. Thêm tên thư mục vào `certs.json`.
 4. Tạo `<cert>/tags.json` phân loại từng câu hỏi theo `id` (đọc nội dung câu hỏi và đáp án, không dùng script match từ khoá đơn thuần).
+5. Chạy `node build-index.js <cert>` (hoặc `node build-index.js`) để sinh `<cert>/index.json`.
 
 ## Kiểm thử nhanh
 - Kiểm tra cú pháp ES modules:

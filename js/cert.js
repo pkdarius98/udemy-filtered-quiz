@@ -1,6 +1,6 @@
 import {
   store, reloadStore, saveStore, hist, esc, shuffle, getParam, quizUrl,
-  loadCertMeta, loadCert, tagsOf, tagOf, qTags, newSession, saveSession, renderError
+  loadCertMeta, loadCertIndex, tagsOf, tagOf, qTags, newSession, saveSession, renderError
 } from './common.js';
 
 const $app = document.getElementById('app');
@@ -121,7 +121,7 @@ async function init() {
     }
     document.title = cert.name + ' – Ôn thi chứng chỉ';
     $crumb.textContent = '› ' + cert.name;
-    await loadCert(cert);
+    await loadCertIndex(cert);
     currentCert = cert;
     renderCert(cert);
   } catch (e) {

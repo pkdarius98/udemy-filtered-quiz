@@ -189,7 +189,7 @@ async function init() {
       return;
     }
 
-    await loadCert(cert);
+    await loadCert(cert, raw.itemIds);
     Q = hydrateSession(raw, cert);
     if (!Q) {
       renderError(

@@ -9,6 +9,8 @@ Trang đọc **trực tiếp file JSON gốc** bằng `fetch()` (không còn `bu
   - `1.json`, `2.json`, ...: file JSON gốc của Udemy (`results[]`), mỗi file là một đề.
   - `config.json`: `name`, `title`, `description`, `files` (danh sách file đề, theo thứ tự), `tags[]` (`key`, `name`, `description`, `color`), tuỳ chọn `exams` (đổi tên đề, vd `{"1": "Practice 1"}`).
   - `tags.json`: `{"<id câu hỏi>": "<tag key>"}` hoặc giá trị là mảng nhiều key. Câu không có tag vào nhóm "Chưa phân loại".
+  - `index.json`: chỉ mục nhẹ `{"<stem đề>": [<id câu>, ...]}` do `build-index.js` sinh ra, giúp `cert.html` chỉ tải metadata và `quiz.html`/`result.html` chỉ tải các file đề cần dùng.
+- `build-index.js`: script Node.js sinh `<cert>/index.json` (`node build-index.js` hoặc `node build-index.js <cert>`).
 - `index.html`, `cert.html`, `quiz.html`, `result.html`, `style.css`, `js/` (`common.js`, `resizer.js`, `home.js`, `cert.js`, `quiz.js`, `result.js`): giao diện đa trang HTML tĩnh. Đề của một chứng chỉ chỉ được tải khi mở chứng chỉ đó.
 
 ## Thêm chứng chỉ mới
@@ -16,6 +18,7 @@ Trang đọc **trực tiếp file JSON gốc** bằng `fetch()` (không còn `bu
 2. Viết `config.json` với `files` và các mục kiến thức do người dùng chỉ định (mẫu: `ccdv-f/config.json`).
 3. Thêm tên thư mục vào `certs.json`.
 4. Tạo `tags.json`: phân loại từng câu vào đúng một tag (đọc nội dung câu hỏi và đáp án, không dùng keyword script). Có thể dùng sub-agent chạy song song, mỗi agent một đề.
+5. Chạy `node build-index.js <cert>` (hoặc `node build-index.js`) để sinh `<cert>/index.json`.
 
 ## ccdv-f
 CCDV-F là chứng chỉ của Claude. 6 đề, 70 câu mỗi đề, tổng 420 câu (343 chọn 1, 77 chọn 2). Bốn tag lấy từ các mục của prep course:

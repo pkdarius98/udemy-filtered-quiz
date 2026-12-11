@@ -80,7 +80,8 @@ function toCertMeta(id, c) {
     tags: c.tags || [],
     files: c.files || [],
     examNames: c.exams || {},
-    exams: null
+    exams: null,
+    fullLoaded: false
   };
 }
 
@@ -100,33 +101,75 @@ export async function loadCertMeta(certId) {
   return toCertMeta(certId, c);
 }
 
-export async function loadCert(cert) {
+function parseTags(tagmap, keys, qid) {
+  let t = tagmap[String(qid)] || [];
+  if (typeof t === 'string') t = [t];
+  return t.filter(k => keys.has(k));
+}
+
+export async function loadCertIndex(cert) {
   if (cert.exams) return;
-  const tagmap = (await getJSON(cert.id + '/tags.json', true)) || {};
+  const [tagRes, index] = await Promise.all([
+    getJSON(cert.id + '/tags.json', true),
+    getJSON(cert.id + '/index.json', true)
+  ]);
+  if (!index) {
+    await loadCert(cert);
+    return;
+  }
+  const tagmap = tagRes || {};
   const keys = new Set(cert.tags.map(t => t.key));
   const names = cert.examNames || {};
-  cert.exams = await Promise.all(cert.files.map(async f => {
+  cert.exams = cert.files.map(f => {
+    const stem = f.replace(/\.[^.]+$/, '');
+    const ids = Array.isArray(index[stem]) ? index[stem] : [];
+    return {
+      id: stem,
+      name: names[stem] || 'Đề ' + stem,
+      questions: ids.map(id => ({ id, tags: parseTags(tagmap, keys, id) }))
+    };
+  });
+}
+
+export async function loadCert(cert, onlyIds = null) {
+  if (cert.fullLoaded) return;
+  const needFilter = Array.isArray(onlyIds) && onlyIds.length > 0;
+  const [tagRes, index] = await Promise.all([
+    getJSON(cert.id + '/tags.json', true),
+    needFilter ? getJSON(cert.id + '/index.json', true) : Promise.resolve(null)
+  ]);
+  const tagmap = tagRes || {};
+  const keys = new Set(cert.tags.map(t => t.key));
+  const names = cert.examNames || {};
+  let files = cert.files;
+  if (needFilter && index) {
+    const idSet = new Set(onlyIds.map(String));
+    const filtered = cert.files.filter(f => {
+      const stem = f.replace(/\.[^.]+$/, '');
+      const ids = index[stem];
+      return Array.isArray(ids) && ids.some(id => idSet.has(String(id)));
+    });
+    if (filtered.length) files = filtered;
+  }
+  cert.exams = await Promise.all(files.map(async f => {
     const data = await getJSON(cert.id + '/' + encodeURIComponent(f));
     const stem = f.replace(/\.[^.]+$/, '');
     return {
       id: stem,
       name: names[stem] || 'Đề ' + stem,
-      questions: data.results.map(q => {
-        let t = tagmap[String(q.id)] || [];
-        if (typeof t === 'string') t = [t];
-        return {
-          id: q.id,
-          type: q.assessment_type === 'multi-select' ? 'multi' : 'single',
-          q: q.prompt.question,
-          a: q.prompt.answers,
-          c: q.correct_response.map(x => LETTERS.indexOf(x)),
-          e: q.prompt.explanation || '',
-          sec: q.section || '',
-          tags: t.filter(k => keys.has(k))
-        };
-      })
+      questions: data.results.map(q => ({
+        id: q.id,
+        type: q.assessment_type === 'multi-select' ? 'multi' : 'single',
+        q: q.prompt.question,
+        a: q.prompt.answers,
+        c: q.correct_response.map(x => LETTERS.indexOf(x)),
+        e: q.prompt.explanation || '',
+        sec: q.section || '',
+        tags: parseTags(tagmap, keys, q.id)
+      }))
     };
   }));
+  cert.fullLoaded = files.length === cert.files.length;
 }
 
 export function tagsOf(cert) {
