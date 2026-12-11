@@ -4,6 +4,7 @@ body{margin:0;font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif;background:var
 .top{background:#1c1d1f;color:#fff;padding:12px 24px;display:flex;gap:16px;align-items:center}
 .top a{color:#fff;text-decoration:none;font-weight:700}
 #crumb{color:#b8bcc0}
+#crumb a{color:#b8bcc0;font-weight:500}#crumb a:hover{color:#fff;text-decoration:underline}
 main{max-width:980px;margin:24px auto;padding:0 16px}
 body.quiz-mode{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 body.quiz-mode .top{flex-shrink:0}
@@ -13,9 +14,11 @@ h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:26px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .click{cursor:pointer;transition:.15s}.click:hover{border-color:var(--pri);box-shadow:0 2px 8px #0002}
+a.card{display:block;color:inherit;text-decoration:none}
 button,.btn{font:inherit;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600}
-button:hover{background:#f0f0f3}
-button.pri{background:var(--pri);border-color:var(--pri);color:#fff}button.pri:hover{background:#4a1fb8}
+a.btn{display:inline-block;text-decoration:none}
+button:hover,.btn:hover{background:#f0f0f3}
+button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}button.pri:hover,.btn.pri:hover{background:#4a1fb8}
 button:disabled{opacity:.4;cursor:not-allowed}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--c,#888);color:var(--c,#888);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13.5px;user-select:none}
@@ -31,8 +34,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .qbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:var(--mute);font-size:13px}
 .qbar-r{display:flex;align-items:center;gap:8px;white-space:nowrap}
 #clock{font-variant-numeric:tabular-nums}
-button.sm{padding:4px 10px;font-size:13px;border-color:var(--line)}button.sm:hover{border-color:var(--ink)}
-button.pri.sm{border-color:var(--pri)}button.pri.sm:hover{border-color:#4a1fb8}
+button.sm,.btn.sm{padding:4px 10px;font-size:13px;border-color:var(--line)}button.sm:hover,.btn.sm:hover{border-color:var(--ink)}
+button.pri.sm,.btn.pri.sm{border-color:var(--pri)}button.pri.sm:hover,.btn.pri.sm:hover{border-color:#4a1fb8}
 .qtext{font-size:16px}.qtext img,.exp img,.ans img{max-width:100%}
 .qtext pre,.ans pre,.exp pre{background:#f1f2f4;padding:10px;border-radius:6px;overflow:auto;font-size:13px}
 .qtext code,.ans code,.exp code{background:#f1f2f4;padding:1px 4px;border-radius:3px}.qtext pre code,.ans pre code,.exp pre code{background:none;padding:0}

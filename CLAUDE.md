@@ -9,7 +9,7 @@ Trang đọc **trực tiếp file JSON gốc** bằng `fetch()` (không còn `bu
   - `1.json`, `2.json`, ...: file JSON gốc của Udemy (`results[]`), mỗi file là một đề.
   - `config.json`: `name`, `title`, `description`, `files` (danh sách file đề, theo thứ tự), `tags[]` (`key`, `name`, `description`, `color`), tuỳ chọn `exams` (đổi tên đề, vd `{"1": "Practice 1"}`).
   - `tags.json`: `{"<id câu hỏi>": "<tag key>"}` hoặc giá trị là mảng nhiều key. Câu không có tag vào nhóm "Chưa phân loại".
-- `index.html`, `app.js`, `style.css`: giao diện. Đề của một chứng chỉ chỉ được tải khi mở chứng chỉ đó.
+- `index.html`, `cert.html`, `quiz.html`, `result.html`, `style.css`, `js/` (`common.js`, `resizer.js`, `home.js`, `cert.js`, `quiz.js`, `result.js`): giao diện đa trang HTML tĩnh. Đề của một chứng chỉ chỉ được tải khi mở chứng chỉ đó.
 
 ## Thêm chứng chỉ mới
 1. Tạo thư mục mới, bỏ các file đề vào.
@@ -38,5 +38,6 @@ Tag do 6 sub-agent song song (mỗi agent 1 đề) đọc toàn bộ câu hỏi,
 
 ## Ghi chú kỹ thuật
 - Lịch sử làm bài và tuỳ chọn lưu trong `localStorage` (khoá `udemy-quiz-v1`).
+- Phiên làm bài và kết quả từng lượt lưu gọn trong `localStorage` theo khoá `udemy-quiz-s:<sid>` (chỉ lưu danh sách ID câu hỏi, tự dọn còn tối đa 20 phiên gần nhất) để giữ trạng thái khi chuyển giữa các file HTML, tải lại trang, hoặc bấm Back/Forward.
 - Ảnh trong câu hỏi là URL từ xa của Udemy, cần mạng.
-- Chưa test được bằng công cụ tự động (pane xem trước chặn file local, không chạy được server cục bộ); nên kiểm tra tay sau khi sửa `app.js`.
+- Chưa test được bằng công cụ tự động (pane xem trước chặn file local, không chạy được server cục bộ); nên kiểm tra tay sau khi sửa `js/`.
